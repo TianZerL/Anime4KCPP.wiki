@@ -7,7 +7,7 @@
         Anime4KCPP -i "source video path" -o "destination video path" -v
 
 # GPU acceleration
-Use `-l` to list the available platform IDs and GPU IDs:
+Use `-l` to list the available platform IDs and device IDs:
 
         Anime4KCPP -l
 
