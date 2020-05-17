@@ -1,31 +1,26 @@
 # Quick start
 
-        import vapoursynth as vs
-        import mvsfunc as mvf
-        core = vs.get_core()
-
-        src = core.lsmas.LWLibavSource(source=r"Your video path", threads = 8)
-
-        #Anime4KCPP only supports RGB24 input||Anime4KCPP仅支持RGB24输入
-        src = mvf.ToRGB(src, depth = 8)
-
-        src = core.anime4kcpp.Anime4KCPP(src = src, GPUMode = 1, zoomFactor = 2)
-
-        #444 is faster than 420 if it is converted from RGB24.
-        src = mvf.ToYUV(src,css="444")
-
-        src.set_output()
+    import vapoursynth as vs
+    import mvsfunc as mvf
+    core = vs.get_core()    
+    src = core.lsmas.LWLibavSource(source=r"Your video path", threads = 8)  
+    #Anime4KCPP only supports RGB24 input
+    src = mvf.ToRGB(src, depth = 8) 
+    src = core.anime4kcpp.Anime4KCPP(src = src, GPUMode = 1, zoomFactor = 2)    
+    #444 is faster than 420 if it is converted from RGB24.
+    src = mvf.ToYUV(src,css="444")  
+    src.set_output()
 
 # Install
 Download the Anime4K_VapourSynth_plugin package or build it from source, copy all the dll files to your vapoursynth64/plugins, that's it!
 
 # Functions
 
-        core.anime4kcpp.listGPUs()
+    core.anime4kcpp.listGPUs()
 
 This function will list the available platform IDs and device IDs, you can use them to specify the GPU for processing.
 
-        core.anime4kcpp.Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, GPUMode, platformID, deviceID)
+    core.anime4kcpp.Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, GPUMode, platformID, deviceID)
 
 This is the main function of Anime4KCPP, please notice that ***only RGB24 input is supported***.
 ## parameters: description (type [=default])
@@ -36,3 +31,12 @@ This is the main function of Anime4KCPP, please notice that ***only RGB24 input 
 - zoomFactor: upscaling ratio for resizing (double [=1])
 - GPUMode: Enable GPU acceleration (int [=0])
 - platformID, deviceID: For specifying the GPU (int [=0])
+
+# Weird border
+Get weird border in the right side of output video?  
+That's not a bug, that because the VapourSynth required that the width of a frame must be a multiple of 32, so Anime4KCPP will align the width to 32, just cut it off manually, or you can convert the output video to YUV444 or just output as RGB24, that will make the extra pixel to be black. You can also resize input video manually by any other algorithms (make sure the width of output is a multiple of 32), and use Anime4KCPP with zoomFactor = 1 to process it.  
+
+    eg: 
+    input video:   720x480 (ntsc dvd), zoomFactor = 2
+    alignment:     720 / 32 = 22.5, align to 23, 23 * 32 * 2 = 1472
+    output video:  you will get a video of`1472x960 ` instead of `1440x960`, just cut the extra 32px off manually, they are useless.
