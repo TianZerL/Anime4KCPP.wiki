@@ -1,15 +1,19 @@
 # Quick start
-- Image:  
+- Image:
 
         Anime4KCPP -i "source image path" -o "destination image path"
+
 - Video:
-  
+
         Anime4KCPP -i "source video path" -o "destination video path" -v
+
+# Shorthand
+eg: `-vqh 1` equal to `-v -q -h 1`
 
 # GPU acceleration
 Use `-l` to list the available platform IDs and device IDs:
 
-        Anime4KCPP -l
+    Anime4KCPP -l
 
 The result may like this:  
 
@@ -17,7 +21,7 @@ The result may like this:
 
 Use `-q` to enable GPU acceleration and `-h` to specify the platform, `-d` to specify the device:  
 
-        Anime4KCPP -i "source video path" -o "destination video path" -v -q -h 1 -d 0
+    Anime4KCPP -i "source video path" -o "destination video path" -v -q -h 1 -d 0
 
 ***If you don't specify them or input an ID which is not correct, it will be treated as 0***
 
