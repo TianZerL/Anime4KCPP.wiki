@@ -1,8 +1,9 @@
 # Libs
-- OpenCV4
+- OpenCV4 (C++ lib)
 - OpenCL (recommend to use [the sdk](https://software.intel.com/content/www/us/en/develop/tools/opencl-sdk.html) provided by Intel, see [#13](https://github.com/TianZerL/Anime4KCPP/issues/13))
 - Qt5 (for GUI)
 - VapourSynth SDK (for VapourSynth plugin) (64 bit needed)
+- AviSynthPlus SDK (for AviSynthPlus plugin) (64 bit needed)
 
 # Building on Windows
 Compiler: MSVC (recommend VS2019), Clang (Mingw64 are not fully support C++17 `filesystem` yet)

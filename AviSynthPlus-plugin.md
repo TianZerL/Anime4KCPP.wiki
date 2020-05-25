@@ -2,7 +2,7 @@
 
     #Anime4KCPP only supports RGB24 input
 
-    FFVideoSource("G:\anime4k\P1-1.m4v").ConvertToRGB24().Anime4KCPP(GPUMode=true,zoomFactor=2).ConvertToYUV444()
+    FFVideoSource("Your video path").ConvertToRGB24().Anime4KCPP(GPUMode=true,zoomFactor=2).ConvertToYUV444()
 
     #YUV444 is faster than YUV420 if it is converted from RGB24.
 
