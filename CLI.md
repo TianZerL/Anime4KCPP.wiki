@@ -7,6 +7,10 @@
 
         Anime4KCPP -i "source video path" -o "destination video path" -v
 
+# Arguments
+
+Use `-?` for detail, or see [here](https://github.com/TianZerL/Anime4KCPP#arguments)
+
 # Shorthand
 eg: `-vqh 1` equal to `-v -q -h 1`
 

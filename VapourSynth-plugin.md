@@ -12,7 +12,7 @@
     src.set_output()
 
 # Install
-Download the Anime4K_VapourSynth_plugin package or build it from source, copy all the dll files to your vapoursynth64/plugins, that's it!
+Download the Anime4KCPP_VapourSynth_plugin package or build it from source, copy all the dll files to your vapoursynth64/plugins, that's it!
 
 # Functions
 
@@ -40,3 +40,4 @@ That's not a bug, that because the VapourSynth required that the width of a fram
     input video:   720x480 (ntsc dvd), zoomFactor = 2
     alignment:     720 / 32 = 22.5, align to 23, 23 * 32 * 2 = 1472
     output video:  you will get a video of`1472x960 ` instead of `1440x960`, just cut the extra 32px off manually, they are useless.
+    
