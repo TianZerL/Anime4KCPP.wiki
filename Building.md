@@ -7,21 +7,31 @@
 
 # Building on Windows
 Compiler: MSVC (recommend VS2019), Clang (Mingw64 are not fully support C++17 `filesystem` yet)
-## step 1:
+## Step 1:
 Use CMake to generate the project, all libs will be auto found by CMake except VapourSynth, you need to specify it manually.
-## step 2:
+## Step 2:
 - For MSVC, remember to change generating method form `debug` to `release`, and compile it.
 - For clang, just `make` it.
-## step 3:
+## Step 3:
 Get your binary file in `bin` folder.
 
 # Building on Linux
-Compiler: G++, Clang
-## step 1:
-Use CMake to generate the project, all libs will be auto found by CMake except VapourSynth, You may need to compile VapourSynth lib firstly because VapourSynth only provide the pre-build version of Windows.
-## step 2:
+## Prerequisites
+- [CMake](https://cmake.org/download/#latest) 3.14 or higher is required
+- [OpenCV](https://www.pyimagesearch.com/2018/08/15/how-to-install-opencv-4-on-ubuntu/), [OpenCL](https://gist.github.com/Brainiarc7/dc80b023af5b4e0d02b33923de7ba1ed)
+- Compiler: [G++](https://linuxconfig.org/how-to-install-g-the-c-compiler-on-ubuntu-18-04-bionic-beaver-linux), Clang
+- Qttools5 (qttools5-dev and qttools5-dev-tools) (_Can be ignored for cli build_)
+
+## Building
+### Step 1:
+Use CMake to generate the project
+
+`cmake .` or `cmake . -DBuild_GUI=OFF`(for cli build only)
+
+All libs will be auto found by CMake except VapourSynth. You may need to compile VapourSynth lib firstly because VapourSynth only provide the pre-build version for Windows.
+### Step 2:
 Just `make` it.
-## step 3:
+### Step 3:
 Get your binary files in `bin` folder.
 
 # Building on macOS (from [NightMachinary](https://github.com/NightMachinary))
