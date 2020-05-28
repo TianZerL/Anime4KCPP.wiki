@@ -7,11 +7,34 @@
 
         Anime4KCPP -i "source video path" -o "destination video path" -v
 
-# Arguments
+## Arguments
 
-Use `-?` for detail, or see [here](https://github.com/TianZerL/Anime4KCPP#arguments)
 
-# Shorthand
+    options:
+      -i, --input               File for loading (string [=./pic/p1.png])
+      -o, --output              File for outputting (string [=output.png])
+      -p, --passes              Passes for processing (int [=2])
+      -n, --pushColorCount      Limit the number of color pushes (int [=2])
+      -c, --strengthColor       Strength for pushing color,range 0 to 1,higher for thinner (double [=0.3])
+      -g, --strengthGradient    Strength for pushing gradient,range 0 to 1,higher for sharper (double [=1])
+      -z, --zoomFactor          zoom factor for resizing (double [=2])
+      -t, --threads             Threads count for video processing (unsigned int [=8])
+      -f, --fastMode            Faster but maybe low quality
+      -v, --videoMode           Video process
+      -s, --preview             Preview image
+      -b, --preprocessing       Enable preprocessing
+      -a, --postprocessing      Enable postprocessing
+      -r, --preFilters          Enhancement filter, only working when preProcessing is true,there are 5 options by binary:Median blur=0000001, Mean blur=0000010, CAS Sharpening=0000100, Gaussian blur weak=0001000, Gaussian blur=0010000, Bilateral filter=0100000, Bilateral filter faster=1000000, you can freely combine them, eg: Gaussian blur weak + Bilateral filter = 0001000 | 0100000 = 0101000 = 40(D) (unsigned int [=4])
+      -e, --postFilters         Enhancement filter, only working when postProcessing is true,there are 5 options by binary:Median blur=0000001, Mean blur=0000010, CAS Sharpening=0000100, Gaussian blur weak=0001000, Gaussian blur=0010000, Bilateral filter=0100000, Bilateral filter faster=1000000, you can freely combine them, eg: Gaussian blur weak + Bilateral filter = 0001000 | 0100000 = 0101000 = 40(D), so you can put 40 to enable Gaussian blur weak and Bilateral filter, which also is what I recommend for image that < 1080P, 48 for image that >= 1080P, and for performance I recommend to use 72 for video that < 1080P, 80 for video that >=1080P (unsigned int [=40])
+      -q, --GPUMode             Enable GPU acceleration
+      -l, --listGPUs            list GPUs
+      -h, --platformID          Specify the platform ID (unsigned int [=0])
+      -d, --deviceID            Specify the device ID (unsigned int [=0])
+      -C, --codec               Specify the codec for encoding from mp4v(recommended in Windows), dxva(for Windows), avc1(H264, recommended in Linux), vp09(very slow), hevc(not support in Windows), av01(not support in Windows) (string [=mp4v])
+      -V, --version             print version information
+      -?, --help                print this message
+
+## Shorthand
 eg: `-vqh 1` equal to `-v -q -h 1`
 
 # GPU acceleration
@@ -23,7 +46,8 @@ The result may like this:
 
 ![List GPU](./image/List_GPU.png)
 
-Use `-q` to enable GPU acceleration and `-h` to specify the platform, `-d` to specify the device:  
+## About GPU acceleration
+Use ```-q``` to enable GPU acceleration, and then use ```-l``` to list the platform ids and device ids, ```-h``` for specifying platform id, ```-d``` for specifying device id. 
 
     Anime4KCPP -i "source video path" -o "destination video path" -v -q -h 1 -d 0
 
@@ -69,3 +93,5 @@ You need make sure all the files are image or all the files are video, otherwise
 
 Fast mode is only for CPU, if you enabled GPU acceleration, it will be ignore.  
 Fast mode will be more aliasing, but may be faster (usually less than 5s, so you don't need to enable it normally).
+
+_Note: In the Linux build, `Anime4KCPP` is run as `./Anime4KCPP_CLI`._
