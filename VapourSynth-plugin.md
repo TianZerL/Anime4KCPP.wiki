@@ -7,7 +7,6 @@
     #Anime4KCPP supports YUV444 input for ACNet, RGB24 for all
     src = mvf.ToYUV(src,css="444")  
     src = core.anime4kcpp.Anime4KCPP(src = src, GPUMode = 1, ACNet = 1, zoomFactor = 2)    
-    #444 is faster than 420 if it is converted from RGB24.
     src.set_output()
 
 # Install
@@ -21,7 +20,7 @@ This function will list the available platform IDs and device IDs, you can use t
 
     core.anime4kcpp.Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, platformID, deviceID)
 
-This is the main function of Anime4KCPP, please notice that ***only RGB24 input is supported***.
+This is the main function of Anime4KCPP, please notice that ***only RGB24 and YUV444 (only for ACNet) input is supported***.
 ## parameters: description (type [=default])
 - passes: Passes for processing (int [=2])
 - pushColorCount: Limit the number of color pushes, make sure the edge won't be too thin (int [=2])
