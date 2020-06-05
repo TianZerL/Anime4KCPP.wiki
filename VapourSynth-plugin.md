@@ -4,11 +4,10 @@
     import mvsfunc as mvf
     core = vs.get_core()    
     src = core.lsmas.LWLibavSource(source=r"Your video path", threads = 8)  
-    #Anime4KCPP only supports RGB24 input
-    src = mvf.ToRGB(src, depth = 8) 
-    src = core.anime4kcpp.Anime4KCPP(src = src, GPUMode = 1, zoomFactor = 2)    
-    #444 is faster than 420 if it is converted from RGB24.
+    #Anime4KCPP supports YUV444 input for ACNet, RGB24 for all
     src = mvf.ToYUV(src,css="444")  
+    src = core.anime4kcpp.Anime4KCPP(src = src, GPUMode = 1, ACNet = 1, zoomFactor = 2)    
+    #444 is faster than 420 if it is converted from RGB24.
     src.set_output()
 
 # Install
@@ -20,7 +19,7 @@ Download the Anime4KCPP_VapourSynth_plugin package or build it from source, copy
 
 This function will list the available platform IDs and device IDs, you can use them to specify the GPU for processing.
 
-    core.anime4kcpp.Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, GPUMode, platformID, deviceID)
+    core.anime4kcpp.Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, platformID, deviceID)
 
 This is the main function of Anime4KCPP, please notice that ***only RGB24 input is supported***.
 ## parameters: description (type [=default])
@@ -29,6 +28,7 @@ This is the main function of Anime4KCPP, please notice that ***only RGB24 input 
 - strengthColor:  Strength for pushing color,range 0 to 1,higher for thinner (double [=0.3])
 - strengthGradient: Strength for pushing gradient,range 0 to 1,higher for sharper (double [=1])
 - zoomFactor: upscaling ratio for resizing (double [=1])
+- ACNet: Enable ACNet (int [=0])
 - GPUMode: Enable GPU acceleration (int [=0])
 - platformID, deviceID: For specifying the GPU (int [=0])
 
