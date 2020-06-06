@@ -39,7 +39,25 @@
 eg: `-vqh 1` equal to `-v -q -h 1`
 
 # ACNet
-Use `-w` to enable ACNet, `-q` for GPU acceleration, you may use `-wq`.
+Use `-w` to enable ACNet, `-q` for GPU acceleration, you may use `-wq`.  
+For detail, see [ACNet](ACNet.md)  
+
+***Notice***: If you enabled ACNet, only the following arguments works:
+
+      -i, --input               File for loading (string [=./pic/p1.png])
+      -o, --output              File for outputting (string [=output.png])
+      -z, --zoomFactor          zoom factor for resizing (float [=2])
+      -t, --threads             Threads count for video processing (unsigned int [=12])
+      -v, --videoMode           Video process
+      -s, --preview             Preview image
+      -q, --GPUMode             Enable GPU acceleration
+      -w, --CNNMode             Enable ACNet
+      -l, --listGPUs            list GPUs
+      -h, --platformID          Specify the platform ID (unsigned int [=0])
+      -d, --deviceID            Specify the device ID (unsigned int [=0])
+      -C, --codec               Specify the codec for encoding from mp4v(recommended in Windows), dxva(for Windows), avc1(H264,   recommended in Linux), vp09(very slow), hevc(not support in Windows), av01(not support in Windows) (string [=mp4v])
+      -V, --version             print version information
+      -?, --help                print this message
 
 # GPU acceleration
 Use `-l` to list the available platform IDs and device IDs:

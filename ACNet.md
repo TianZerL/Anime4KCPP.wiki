@@ -9,16 +9,9 @@ ACNet has 4,784‬ parameters total, and 10 layers.
 # Performance
 In VapourSynth plugin of Anime4KCPP with ACNet on  
 
-i7 8750h + GTX1060 + 32G ram  
-Upscale 480P(720x480) to 960P(1440x960)  
-input: YUV444  
-FPS: 93  
-input:RGB24  
-FPS: 86  
-
-i5 4590 + GTX1050 + 8G ram  
-Upscale 480P(720x480) to 960P(1440x960)  
-input: YUV444  
-FPS: 76  
-input:RGB24  
-FPS: 60  
+| hardware | origin | zoom factor | input color format | FPS |
+| ------ | ------ | ------ | ------ | ------ |
+| i7 8750h, GTX1060, 32G RAM | 480P(720x480) | 2 | YUV444 | 93 | 
+| i7 8750h, GTX1060, 32G RAM | 480P(720x480) | 2 | RGB24 | 86 | 
+| i5 4590, GTX1050, 8G RAM | 480P(720x480) | 2 | YUV444 | 76 | 
+| i5 4590, GTX1050, 8G RAM | 480P(720x480) | 2 | RGB24 | 60 | 
