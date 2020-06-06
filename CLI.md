@@ -40,7 +40,7 @@ eg: `-vqh 1` equal to `-v -q -h 1`
 
 # ACNet
 Use `-w` to enable ACNet, `-q` for GPU acceleration, you may use `-wq`.  
-For detail, see [ACNet](ACNet.md)  
+For detail, see [ACNet](https://github.com/TianZerL/Anime4KCPP/wiki/ACNet)  
 
 ***Notice***: If you enabled ACNet, only the following arguments works:
 
