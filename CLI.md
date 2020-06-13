@@ -28,6 +28,7 @@
       -e, --postFilters         Enhancement filter, only working when postProcessing is true,there are 5 options by binary:Median   blur=0000001, Mean blur=0000010, CAS Sharpening=0000100, Gaussian blur weak=0001000, Gaussian blur=0010000, Bilateral   filter=0100000, Bilateral filter faster=1000000, you can freely combine them, eg: Gaussian blur weak + Bilateral filter = 0001000   | 0100000 = 0101000 = 40(D), so you can put 40 to enable Gaussian blur weak and Bilateral filter, which also is what I recommend   for image that < 1080P, 48 for image that >= 1080P, and for performance I recommend to use 72 for video that < 1080P, 80 for video   that >=1080P (unsigned int [=40])
       -q, --GPUMode             Enable GPU acceleration
       -w, --CNNMode             Enable ACNet
+      -H, --HDN                 Enable HDN mode for ACNet
       -l, --listGPUs            list GPUs
       -h, --platformID          Specify the platform ID (unsigned int [=0])
       -d, --deviceID            Specify the device ID (unsigned int [=0])
@@ -40,6 +41,7 @@ eg: `-vqh 1` equal to `-v -q -h 1`
 
 # ACNet
 Use `-w` to enable ACNet, `-q` for GPU acceleration, you may use `-wq`.  
+Use `-H` to enable HDN mode of ACNet for better denoise, but it maybe more blurred.  
 For detail, see [ACNet](https://github.com/TianZerL/Anime4KCPP/wiki/ACNet)  
 
 ***Notice***: If you enabled ACNet, only the following arguments works:
@@ -53,6 +55,7 @@ For detail, see [ACNet](https://github.com/TianZerL/Anime4KCPP/wiki/ACNet)
       -q, --GPUMode             Enable GPU acceleration
       -w, --CNNMode             Enable ACNet
       -l, --listGPUs            list GPUs
+      -H, --HDN                 Enable HDN mode for ACNet
       -h, --platformID          Specify the platform ID (unsigned int [=0])
       -d, --deviceID            Specify the device ID (unsigned int [=0])
       -C, --codec               Specify the codec for encoding from mp4v(recommended in Windows), dxva(for Windows), avc1(H264,   recommended in Linux), vp09(very slow), hevc(not support in Windows), av01(not support in Windows) (string [=mp4v])
