@@ -23,6 +23,6 @@ This is the main function of Anime4KCPP, please notice that ***only RGB24 and YU
 - strengthGradient: Strength for pushing gradient,range 0 to 1,higher for sharper (double [=1])
 - zoomFactor: upscaling ratio for resizing (double [=1])
 - ACNet: Enable ACNet (bool [=false])
-- HDN: Enable HDN mode for ACNet (bool [=false])
 - GPUMode: Enable GPU acceleration (bool [=false])
+- HDN: Enable HDN mode for ACNet (bool [=false])
 - platformID, deviceID: For specifying the GPU (int [=0])
