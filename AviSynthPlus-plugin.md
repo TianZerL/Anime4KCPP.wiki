@@ -2,9 +2,7 @@
 
     #Anime4KCPP only supports RGB24 input
 
-    FFVideoSource("Your video path").ConvertToYUV444().Anime4KCPP(GPUMode=true,zoomFactor=2,ACNet=true)
-
-    #YUV444 is faster than YUV420 if it is converted from RGB24.
+    FFVideoSource("Your video path").ConvertToYUV444().Anime4KCPP(GPUMode=true,zoomFactor=2,ACNet=true,HDN =true)
 
 # Install
 Download the Anime4KCPP_AviSynthPlus_plugin package or build it from source, copy all the dll files to your plugins64+ folder of AviSynthPlus+, that's it!
@@ -25,5 +23,6 @@ This is the main function of Anime4KCPP, please notice that ***only RGB24 and YU
 - strengthGradient: Strength for pushing gradient,range 0 to 1,higher for sharper (double [=1])
 - zoomFactor: upscaling ratio for resizing (double [=1])
 - ACNet: Enable ACNet (bool [=false])
+- HDN: Enable HDN mode for ACNet (bool [=false])
 - GPUMode: Enable GPU acceleration (bool [=false])
 - platformID, deviceID: For specifying the GPU (int [=0])
