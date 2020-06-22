@@ -14,7 +14,7 @@ This function will list the available platform IDs and device IDs by throwing an
 
     Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, platformID, deviceID)
 
-This is the main function of Anime4KCPP, please notice that ***#Anime4KCPP supports RGB24 and YUV 8bit(Only for ACNet, any format like 444,422,420 etc...) input***.
+This is the main function of Anime4KCPP, please notice that ***Anime4KCPP supports RGB24 and YUV 8bit(Only for ACNet, any format like 444,422,420 etc...) input***.
 ## parameters: description (type [=default])
 - passes: Passes for processing (int [=2])
 - pushColorCount: Limit the number of color pushes, make sure the edge won't be too thin (int [=2])
