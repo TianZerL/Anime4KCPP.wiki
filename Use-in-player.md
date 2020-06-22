@@ -5,7 +5,7 @@ First you need to download AviSynthPlus x64 from [here](https://github.com/AviSy
 Download it from [here](https://github.com/TianZerL/Anime4KCPP/releases), and unzip it.
 
 # Write the script of AviSynthPlus
-Script of AviSynthPlus is very easy to write, just create a new file with suffix '.avs'
+Script of AviSynthPlus is very easy to write, just create a new file with suffix '.avs'  
 Here is an example:
 
     # MT Mode 1,2,3 are all supported, set it to 1(MT_NICE_FILTER) for saving memory
@@ -22,7 +22,7 @@ Here is an example:
 
     AudioDub(V, A)
 
-You can also find this in Anime4KCPP_AviSynthPlus_plugin package, which named `ACPlay.avs`.
+You can also find this example in Anime4KCPP_AviSynthPlus_plugin package, which named `ACPlay.avs`.
 
 # Use a player to open it
 Most of players in Windows can play it, such as MPC-HC, MPC-BE, Potplayer and ect...
