@@ -1,0 +1,28 @@
+# Install AviSynthPlus x64
+First you need to download AviSynthPlus x64 from [here](https://github.com/AviSynth/AviSynthPlus/releases/) and install it
+
+# Download Anime4KCPP AviSynthPlus plugin
+Download it from [here](https://github.com/TianZerL/Anime4KCPP/releases), and unzip it.
+
+# Write the script of AviSynthPlus
+Script of AviSynthPlus is very easy to write, just create a new file with suffix '.avs'
+Here is an example:
+
+    # MT Mode 1,2,3 are all supported, set it to 1(MT_NICE_FILTER) for saving memory
+    SetFilterMTMode("Anime4KCPP", MT_NICE_FILTER)
+    SetFilterMTMode("FFAudioSource", 3)
+    SetFilterMTMode("FFVideoSource", 3)
+
+    LoadPlugin("D:\Temp\anime4k\AvsPmod\Anime4KCPP_AviSynthPlus.dll")# Set the path of Anime4KCPP plugin
+
+    path = "D:\Temp\anime4k\[Kamigami] Toaru Kagaku no Railgun S - NCOP1 [BD 1920x1080 H264 DTS-HD].mkv" #Your video path here
+
+    A = FFAudioSource(path)
+    V = FFVideoSource(path).Anime4KCPP(GPUMode=true, zoomFactor=2, ACNet=true, HDN =true).Prefetch(12) #Set your thread number here
+
+    AudioDub(V, A)
+
+You can also find this in Anime4KCPP_AviSynthPlus_plugin package, which named `ACPlay.avs`.
+
+# Use a player to open it
+Most of players in Windows can play it, such as MPC-HC, MPC-BE, Potplayer and ect...

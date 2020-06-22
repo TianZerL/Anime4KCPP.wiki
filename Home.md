@@ -6,6 +6,7 @@ Welcome to the Anime4KCPP wiki!
   - [CLI](CLI)
   - [VapourSynth-plugin](VapourSynth-plugin)
   - [AviSynthPlus-plugin](AviSynthPlus-plugin)
+  - [Use in player](Use-in-player)
 - ## Advanced
   - [Building](Building)
   - [Codec](Codec)
