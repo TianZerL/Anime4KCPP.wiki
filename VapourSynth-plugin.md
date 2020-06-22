@@ -1,11 +1,9 @@
 # Quick start
 
     import vapoursynth as vs
-    import mvsfunc as mvf
     core = vs.get_core()    
     src = core.lsmas.LWLibavSource(source=r"Your video path", threads = 8)  
-    #Anime4KCPP supports YUV444 input for ACNet, RGB24 for all
-    src = mvf.ToYUV(src,css="444")  
+    #Anime4KCPP supports YUV 8bit input for ACNet, RGB24 for all
     src = core.anime4kcpp.Anime4KCPP(src = src, GPUMode = 1, ACNet = 1, zoomFactor = 2)    
     src.set_output()
 
@@ -20,7 +18,7 @@ This function will list the available platform IDs and device IDs, you can use t
 
     core.anime4kcpp.Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, platformID, deviceID)
 
-This is the main function of Anime4KCPP, please notice that ***only RGB24 and YUV444 (only for ACNet) input is supported***.
+This is the main function of Anime4KCPP, please notice that ***#Anime4KCPP supports RGB24 and YUV 8bit(Only for ACNet, any format like 444,422,420 etc...) input***.
 ## parameters: description (type [=default])
 - passes: Passes for processing (int [=2])
 - pushColorCount: Limit the number of color pushes, make sure the edge won't be too thin (int [=2])
@@ -31,8 +29,11 @@ This is the main function of Anime4KCPP, please notice that ***only RGB24 and YU
 - GPUMode: Enable GPU acceleration (int [=0])
 - HDN: Enable HDN for ACNet (int [=0])
 - platformID, deviceID: For specifying the GPU (int [=0])
+- safeMode: usually faster, no extra pixels, but may use more memory, it must be enabled for YUV 8bit support, otherwise only RGB24 and YUV444 is supported (int [=1])  
+
 
 # Weird border
+***Extra pixels only appear when safe mode is turned off***
 Get weird border in the right side of output video?  
 That's not a bug, that because the VapourSynth required that the width of a frame must be a multiple of 32, so Anime4KCPP will align the width to 32, just cut it off manually, or you can convert the output video to YUV444 or just output as RGB24, that will make the extra pixel to be black. You can also resize input video manually by any other algorithms (make sure the width of output is a multiple of 32), and use Anime4KCPP with zoomFactor = 1 to process it.  
 
