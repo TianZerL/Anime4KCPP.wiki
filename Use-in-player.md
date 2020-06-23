@@ -4,6 +4,9 @@ First you need to download AviSynthPlus x64 from [here](https://github.com/AviSy
 # Download Anime4KCPP AviSynthPlus plugin
 Download it from [here](https://github.com/TianZerL/Anime4KCPP/releases), and unzip it.
 
+# Download a decoder plugin
+You need a decoder plugin, [ffms2](https://github.com/FFMS/ffms2/releases) is recommended, download it and unzip it to AviSynth+\plugins64+, or you can load it by code.
+
 # Write the script of AviSynthPlus
 Script of AviSynthPlus is very easy to write, just create a new file with suffix '.avs'  
 Here is an example:
@@ -13,6 +16,7 @@ Here is an example:
     SetFilterMTMode("FFAudioSource", 3)
     SetFilterMTMode("FFVideoSource", 3)
 
+    #LoadPlugin("C:\Program Files (x86)\AviSynth+\plugins64+\ffms2.dll")# Load decoder if necessary
     LoadPlugin("D:\Temp\anime4k\AvsPmod\Anime4KCPP_AviSynthPlus.dll")# Set the path of Anime4KCPP plugin
 
     path = "D:\Temp\anime4k\[Kamigami] Toaru Kagaku no Railgun S - NCOP1 [BD 1920x1080 H264 DTS-HD].mkv" #Your video path here
