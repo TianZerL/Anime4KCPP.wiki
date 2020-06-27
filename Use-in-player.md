@@ -28,5 +28,6 @@ Here is an example:
 
 You can also find this example in Anime4KCPP_AviSynthPlus_plugin package, which named `ACPlay.avs`.
 
-# Use a player to open it
-Most of players in Windows can play it, such as MPC-HC, MPC-BE, Potplayer and ect...
+# Use a player to open the script
+Most of players in Windows can play the avs script, such as MPC-HC, MPC-BE, Potplayer and ect...  
+Open the script file with suffix '.avs' with your favorite player.
