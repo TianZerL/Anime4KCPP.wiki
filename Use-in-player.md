@@ -1,13 +1,22 @@
-# Install AviSynthPlus x64
+# DirectShow Filter
+Download [Anime4KCPP DSFilter](https://github.com/TianZerL/Anime4KCPP/releases), and unzip it.  
+
+Take MPC-BE as an example:  
+Add `Anime4KCPPDS.dll` to `External Filters`, and check `prefer` 
+
+![MPE-BE](image/DSFilter_MPC-BE.png)
+
+# AviSynthPlus
+## Install AviSynthPlus x64
 First you need to download AviSynthPlus x64 from [here](https://github.com/AviSynth/AviSynthPlus/releases/) and install it
 
-# Download Anime4KCPP AviSynthPlus plugin
+## Download Anime4KCPP AviSynthPlus plugin
 Download it from [here](https://github.com/TianZerL/Anime4KCPP/releases), and unzip it.
 
-# Download a decoder plugin
+## Download a decoder plugin
 You need a decoder plugin, [ffms2](https://github.com/FFMS/ffms2/releases) is recommended, download it and unzip it to AviSynth+\plugins64+, or you can load it by code.
 
-# Write the script of AviSynthPlus
+## Write the script of AviSynthPlus
 Script of AviSynthPlus is very easy to write, just create a new file with suffix '.avs'  
 Here is an example:
 
@@ -28,6 +37,6 @@ Here is an example:
 
 You can also find this example in Anime4KCPP_AviSynthPlus_plugin package, which named `ACPlay.avs`.
 
-# Use a player to open the script
+## Use a player to open the script
 Most of players in Windows can play the avs script, such as MPC-HC, MPC-BE, Potplayer and ect...  
 Open the script file with suffix '.avs' with your favorite player.

@@ -3,7 +3,7 @@
     import vapoursynth as vs
     core = vs.get_core()    
     src = core.lsmas.LWLibavSource(source=r"Your video path", threads = 8)  
-    #Anime4KCPP supports YUV 8bit input for ACNet, RGB24 for all
+    #Anime4KCPP supports YUV 8bit input for ACNet, RGB24 and YUV444 for all
     src = core.anime4kcpp.Anime4KCPP(src = src, GPUMode = 1, ACNet = 1, zoomFactor = 2)    
     src.set_output()
 
@@ -18,7 +18,7 @@ This function will list the available platform IDs and device IDs, you can use t
 
     core.anime4kcpp.Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, platformID, deviceID)
 
-This is the main function of Anime4KCPP, please notice that ***Anime4KCPP supports RGB24 and YUV 8bit(Only for ACNet, any format like 444,422,420 etc...) input***.
+This is the main function of Anime4KCPP, please notice that ***Anime4KCPP supports RGB24 and YUV 8bit(YUV444, YUV422, YUV420 for ACNet, YUV444 for Anime4K09) input***.
 ## parameters: description (type [=default])
 - passes: Passes for processing (int [=2])
 - pushColorCount: Limit the number of color pushes, make sure the edge won't be too thin (int [=2])

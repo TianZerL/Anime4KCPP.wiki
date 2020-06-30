@@ -1,5 +1,5 @@
 # Quick start
-    #Anime4KCPP supports RGB24 and YUV 8bit(Only for ACNet, any format like 444,422,420 etc...) input
+    #Anime4KCPP supports RGB24 and YUV 8bit(YUV444, YUV422, YUV420 for ACNet, YUV444 for Anime4K09) input
 
     FFVideoSource("Your video path").Anime4KCPP(GPUMode=true,zoomFactor=2,ACNet=true,HDN =true)
 
@@ -14,7 +14,7 @@ This function will list the available platform IDs and device IDs by throwing an
 
     Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, platformID, deviceID)
 
-This is the main function of Anime4KCPP, please notice that ***Anime4KCPP supports RGB24 and YUV 8bit(Only for ACNet, any format like 444,422,420 etc...) input***.
+This is the main function of Anime4KCPP, please notice that ***Anime4KCPP supports RGB24 and YUV 8bit(YUV444, YUV422, YUV420 for ACNet, YUV444 for Anime4K09) input***.
 ## parameters: description (type [=default])
 - passes: Passes for processing (int [=2])
 - pushColorCount: Limit the number of color pushes, make sure the edge won't be too thin (int [=2])
