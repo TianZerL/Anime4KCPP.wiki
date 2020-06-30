@@ -7,6 +7,7 @@ Welcome to the Anime4KCPP wiki!
   - [VapourSynth-plugin](VapourSynth-plugin)
   - [AviSynthPlus-plugin](AviSynthPlus-plugin)
   - [Use in player](Use-in-player)
+  - [DirectShow filter](DirectShow-filter)
 - ## Advanced
   - [Building](Building)
   - [Codec](Codec)
