@@ -1,4 +1,4 @@
-# DirectShow Filter
+# By DirectShow Filter
 Details for [Anime4KCPP DSFilter](DirectShow-filter.md).  
 Download [Anime4KCPP DSFilter](https://github.com/TianZerL/Anime4KCPP/releases), and unzip it.  
 
@@ -7,7 +7,7 @@ Add `Anime4KCPPDS.dll` to `External Filters`, and check `prefer`
 
 ![MPE-BE](image/DSFilter_MPC-BE.png)
 
-# AviSynthPlus
+# By AviSynthPlus
 ## Install AviSynthPlus x64
 First you need to download AviSynthPlus x64 from [here](https://github.com/AviSynth/AviSynthPlus/releases/) and install it
 
