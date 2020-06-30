@@ -3,8 +3,8 @@
 - A GPU which is support OpenCL1.2 or higher. recommend:
     - 4 cores CPU or higher
     - Intel HD4600 or higher for 480P to 960P playback
-    - GTX1050 or higher for 720P to 2K playback
-    - RX5700XT or higher for 1080P to 4K playback
+    - Nvidia GTX1050 or higher for 720P to 2K playback
+    - A video card with GDDR6 video memory is recommended for 1080P to 4K playback (There are certain requirements for the speed of video memory)
 
 # Supported Player
 Any player which is support to mount external DirectShow filters, such as MPC-HC, MPC-BE and potplayer.
