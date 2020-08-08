@@ -8,5 +8,6 @@ Anime4KCPP support the following codecs:
 - av01(not support in Windows)
 
 In CLI, use `-C` to specify them:
-
+```shell
     Anime4KCPP -i "source video path" -o "destination video path" -v -C avc1
+```

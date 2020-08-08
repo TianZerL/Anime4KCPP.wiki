@@ -1,7 +1,9 @@
 # Quick start
+```python
     #Anime4KCPP supports RGB24 and YUV 8bit(YUV444, YUV422, YUV420 for ACNet, YUV444 for Anime4K09) input
 
-    FFVideoSource("Your video path").Anime4KCPP(GPUMode=true,zoomFactor=2,ACNet=true,HDN =true)
+    FFVideoSource("Your video path").Anime4KCPP(GPUMode = true, zoomFactor = 2, ACNet = true, HDN = true, HDNLevel = 1)
+```
 
 # Install
 Download the Anime4KCPP_AviSynthPlus_plugin package or build it from source, copy all the dll files to your plugins64+ folder of AviSynthPlus+, that's it!
@@ -12,7 +14,7 @@ Download the Anime4KCPP_AviSynthPlus_plugin package or build it from source, cop
 
 This function will list the available platform IDs and device IDs by throwing an error, you can use them to specify the GPU for processing.
 
-    Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, platformID, deviceID)
+    Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, HDN, HDNLevel, platformID, deviceID)
 
 This is the main function of Anime4KCPP, please notice that ***Anime4KCPP supports RGB24 and YUV 8bit(YUV444, YUV422, YUV420 for ACNet, YUV444 for Anime4K09) input***.
 ## parameters: description (type [=default])
@@ -24,4 +26,5 @@ This is the main function of Anime4KCPP, please notice that ***Anime4KCPP suppor
 - ACNet: Enable ACNet (bool [=false])
 - GPUMode: Enable GPU acceleration (bool [=false])
 - HDN: Enable HDN mode for ACNet (bool [=false])
+- HDNLevel: Set HDN level, higher for better denoising but may cause blur and lack of detail, range 1 to 3 (int [=1])
 - platformID, deviceID: For specifying the GPU (int [=0])

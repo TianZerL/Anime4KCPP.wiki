@@ -37,21 +37,21 @@ Get your binary files in `bin` folder.
 # Building on macOS (from [NightMachinary](https://github.com/NightMachinary))
 We need to install all the aforementioned dependencies via brew (excpet OpenCL which is provided by Apple):
 
-```
+```shell
 brew install opencv qt ffmpeg openh264 cmake
 ```
 
 For brew's qt to work you need to set these (see latest instructions by `brew info qt`):
 
-```
-If you need to have qt first in your PATH run:
+```shell
+# If you need to have qt first in your PATH run:
   echo 'export PATH="/usr/local/opt/qt/bin:$PATH"' >> ~/.zshrc
 
-For compilers to find qt you may need to set:
+# For compilers to find qt you may need to set:
   export LDFLAGS="-L/usr/local/opt/qt/lib"
   export CPPFLAGS="-I/usr/local/opt/qt/include"
 
-For pkg-config to find qt you may need to set:
+# For pkg-config to find qt you may need to set:
   export PKG_CONFIG_PATH="/usr/local/opt/qt/lib/pkgconfig"
 ```
 
@@ -59,14 +59,14 @@ Now we need to fix macOS libomp problem (copied from [here](https://stackoverflo
 
 * Install LLVM with openmp and libomp with brew
 
-    ```
+    ```shell
      brew update
      brew install llvm libomp
     ```
 
 * Run CMake with the new compilers
 
-    ```
+    ```shell
      # in repo's root
      cmake -DCMAKE_C_COMPILER="/usr/local/opt/llvm/bin/clang" -DCMAKE_CXX_COMPILER="/usr/local/opt/llvm/bin/clang++" .
     ```

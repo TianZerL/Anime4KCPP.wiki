@@ -20,7 +20,7 @@ You need a decoder plugin, [ffms2](https://github.com/FFMS/ffms2/releases) is re
 ## Write the script of AviSynthPlus
 Script of AviSynthPlus is very easy to write, just create a new file with suffix '.avs'  
 Here is an example:
-
+```python
     # MT Mode 1,2,3 are all supported, set it to 1(MT_NICE_FILTER) for saving memory
     SetFilterMTMode("Anime4KCPP", MT_NICE_FILTER)
     SetFilterMTMode("FFAudioSource", 3)
@@ -35,7 +35,7 @@ Here is an example:
     V = FFVideoSource(path).Anime4KCPP(GPUMode=true, zoomFactor=2, ACNet=true, HDN =true).Prefetch(12) #Set your thread number here
 
     AudioDub(V, A)
-
+```
 You can also find this example in Anime4KCPP_AviSynthPlus_plugin package, which named `ACPlay.avs`.
 
 ## Use a player to open the script

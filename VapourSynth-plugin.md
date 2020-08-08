@@ -1,11 +1,12 @@
 # Quick start
-
+```python
     import vapoursynth as vs
     core = vs.get_core()    
     src = core.lsmas.LWLibavSource(source=r"Your video path", threads = 8)  
     #Anime4KCPP supports YUV 8bit input for ACNet, RGB24 and YUV444 for all
-    src = core.anime4kcpp.Anime4KCPP(src = src, GPUMode = 1, ACNet = 1, zoomFactor = 2)    
+    src = core.anime4kcpp.Anime4KCPP(src = src, GPUMode = 1, ACNet = 1, zoomFactor = 2, HDN = 1, HDNLevel = 2)    
     src.set_output()
+```
 
 # Install
 Download the Anime4KCPP_VapourSynth_plugin package or build it from source, copy all the dll files to your vapoursynth64/plugins, that's it!
@@ -16,7 +17,7 @@ Download the Anime4KCPP_VapourSynth_plugin package or build it from source, copy
 
 This function will list the available platform IDs and device IDs, you can use them to specify the GPU for processing.
 
-    core.anime4kcpp.Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, platformID, deviceID)
+    core.anime4kcpp.Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, HDN, HDNLevel, platformID, deviceID)
 
 This is the main function of Anime4KCPP, please notice that ***Anime4KCPP supports RGB24 and YUV 8bit(YUV444, YUV422, YUV420 for ACNet, YUV444 for Anime4K09) input***.
 ## parameters: description (type [=default])
@@ -28,6 +29,7 @@ This is the main function of Anime4KCPP, please notice that ***Anime4KCPP suppor
 - ACNet: Enable ACNet (int [=0])
 - GPUMode: Enable GPU acceleration (int [=0])
 - HDN: Enable HDN for ACNet (int [=0])
+- HDNLevel: Set HDN level, higher for better denoising but may cause blur and lack of detail, range 1 to 3 (int [=1])
 - platformID, deviceID: For specifying the GPU (int [=0])
 - safeMode: usually faster, no extra pixels, but may use more memory, it must be enabled for YUV 8bit support, otherwise only RGB24 and YUV444 is supported (int [=1])  
 
