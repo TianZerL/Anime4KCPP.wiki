@@ -1,11 +1,11 @@
 # Quick start
 ```python
-    import vapoursynth as vs
-    core = vs.get_core()    
-    src = core.lsmas.LWLibavSource(source=r"Your video path", threads = 8)  
-    #Anime4KCPP supports YUV 8bit input for ACNet, RGB24 and YUV444 for all
-    src = core.anime4kcpp.Anime4KCPP(src = src, GPUMode = 1, ACNet = 1, zoomFactor = 2, HDN = 1, HDNLevel = 2)    
-    src.set_output()
+import vapoursynth as vs
+core = vs.get_core()    
+src = core.lsmas.LWLibavSource(source=r"Your video path", threads = 8)  
+#Anime4KCPP supports YUV 8bit input for ACNet, RGB24 and YUV444 for all
+src = core.anime4kcpp.Anime4KCPP(src = src, GPUMode = 1, ACNet = 1, zoomFactor = 2, HDN = 1, HDNLevel = 2)    
+src.set_output()
 ```
 
 # Install

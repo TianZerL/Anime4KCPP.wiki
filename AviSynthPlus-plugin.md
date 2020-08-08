@@ -1,8 +1,8 @@
 # Quick start
 ```python
-    #Anime4KCPP supports RGB24 and YUV 8bit(YUV444, YUV422, YUV420 for ACNet, YUV444 for Anime4K09) input
+#Anime4KCPP supports RGB24 and YUV 8bit(YUV444, YUV422, YUV420 for ACNet, YUV444 for Anime4K09) input
 
-    FFVideoSource("Your video path").Anime4KCPP(GPUMode = true, zoomFactor = 2, ACNet = true, HDN = true, HDNLevel = 1)
+FFVideoSource("Your video path").Anime4KCPP(GPUMode = true, zoomFactor = 2, ACNet = true, HDN = true, HDNLevel = 1)
 ```
 
 # Install
