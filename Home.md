@@ -12,3 +12,4 @@ Welcome to the Anime4KCPP wiki!
   - [Building](Building)
   - [Codec](Codec)
   - [ACNet](ACNet)
+  - [C Wrapper](C-Wrapper)
