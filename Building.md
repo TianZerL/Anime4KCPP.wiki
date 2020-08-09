@@ -1,9 +1,10 @@
-# Libs
-- OpenCV4 (C++ lib)
-- OpenCL (recommend to use [the sdk](https://software.intel.com/content/www/us/en/develop/tools/opencl-sdk.html) provided by Intel, see [#13](https://github.com/TianZerL/Anime4KCPP/issues/13))
-- Qt5 (for GUI)
-- VapourSynth SDK (for VapourSynth plugin) (64 bit needed)
-- AviSynthPlus SDK (for AviSynthPlus plugin) (64 bit needed)
+# Dependent Libs
+- [cmdline](https://github.com/tanakh/cmdline) (For building CLI, use a [modified version](https://github.com/TianZerL/cmdline), will download automatically by CMake)
+- [OpenCV4](https://github.com/opencv/opencv) (C++ lib)
+- OpenCL (recommend to use [the sdk provided by Intel](https://software.intel.com/content/www/us/en/develop/tools/opencl-sdk.html) , see [#13](https://github.com/TianZerL/Anime4KCPP/issues/13))
+- [Qt5](https://www.qt.io) (for GUI)
+- [VapourSynth SDK](https://github.com/vapoursynth/vapoursynth) (for VapourSynth plugin) (64 bit needed)
+- [AviSynthPlus SDK](https://github.com/AviSynth/AviSynthPlus) (for AviSynthPlus plugin) (64 bit needed)
 
 # Building on Windows
 Compiler: MSVC (recommend VS2019), Clang (Mingw64 are not fully support C++17 `filesystem` yet)
