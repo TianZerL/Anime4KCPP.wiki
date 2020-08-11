@@ -5,7 +5,10 @@ Download [Anime4KCPP DSFilter](https://github.com/TianZerL/Anime4KCPP/releases),
 Take MPC-BE as an example:  
 Add `Anime4KCPPDS.dll` to `External Filters`, and check `prefer` 
 
-![MPE-BE](image/DSFilter_MPC-BE.png)
+![MPE-BE settings](image/DSFilter_MPC-BE.png)
+
+# By GLSL shader
+GLSL shader is for MPV based players, about details and how to use it, see [ACNetGLSL](https://github.com/TianZerL/ACNetGLSL).
 
 # By AviSynthPlus
 ## Install AviSynthPlus x64
