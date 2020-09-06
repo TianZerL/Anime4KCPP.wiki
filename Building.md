@@ -1,8 +1,9 @@
 # Dependent Libs
 - [cmdline](https://github.com/tanakh/cmdline) (For building CLI, use a [modified version](https://github.com/TianZerL/cmdline), will download automatically by CMake)
-- [OpenCV4](https://github.com/opencv/opencv) (C++ lib)
+- [OpenCV](https://github.com/opencv/opencv) (C++ lib, OpenCV3 or higher)
 - OpenCL (recommend to use [the sdk provided by Intel](https://software.intel.com/content/www/us/en/develop/tools/opencl-sdk.html) , see [#13](https://github.com/TianZerL/Anime4KCPP/issues/13))
 - [Qt5](https://www.qt.io) (for GUI)
+- [boost filesystem (optional, for compiler that doesn't support filesystem yet)](https://www.boost.org/)
 - [VapourSynth SDK](https://github.com/vapoursynth/vapoursynth) (for VapourSynth plugin) (64 bit needed)
 - [AviSynthPlus SDK](https://github.com/AviSynth/AviSynthPlus) (for AviSynthPlus plugin) (64 bit needed)
 
@@ -19,8 +20,9 @@ Get your binary file in `bin` folder.
 # Building on Linux
 ## Prerequisites
 - [CMake](https://cmake.org/download/#latest) 3.14 or higher is required
-- [OpenCV](https://www.pyimagesearch.com/2018/08/15/how-to-install-opencv-4-on-ubuntu/), [OpenCL](https://gist.github.com/Brainiarc7/dc80b023af5b4e0d02b33923de7ba1ed)
-- Compiler: [G++](https://linuxconfig.org/how-to-install-g-the-c-compiler-on-ubuntu-18-04-bionic-beaver-linux), Clang
+- [OpenCV](https://github.com/opencv/opencv), [OpenCL](https://gist.github.com/Brainiarc7/dc80b023af5b4e0d02b33923de7ba1ed)
+- Compiler: [G++](recommend g++9 or higher), Clang
+- [boost filesystem (optional, for g++8 or older)](https://www.boost.org/)
 - Qttools5 (qttools5-dev and qttools5-dev-tools) (_Can be ignored for cli build_)
 
 ## Building
