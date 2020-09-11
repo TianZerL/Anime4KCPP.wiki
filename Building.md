@@ -3,7 +3,8 @@
 - [OpenCV](https://github.com/opencv/opencv) (C++ lib, OpenCV3 or higher)
 - OpenCL (recommend to use [the sdk provided by Intel](https://software.intel.com/content/www/us/en/develop/tools/opencl-sdk.html) , see [#13](https://github.com/TianZerL/Anime4KCPP/issues/13))
 - [Qt5](https://www.qt.io) (for GUI)
-- [boost filesystem (optional, for compiler that doesn't support filesystem yet)](https://www.boost.org/)
+- [boost filesystem](https://www.boost.org/) (optional, for compiler that doesn't support filesystem yet)
+- [TBB](https://github.com/oneapi-src/oneTBB) (optional)
 - [VapourSynth SDK](https://github.com/vapoursynth/vapoursynth) (for VapourSynth plugin) (64 bit needed)
 - [AviSynthPlus SDK](https://github.com/AviSynth/AviSynthPlus) (for AviSynthPlus plugin) (64 bit needed)
 
@@ -22,7 +23,7 @@ Get your binary file in `bin` folder.
 - [CMake](https://cmake.org/download/#latest) 3.14 or higher is required
 - [OpenCV](https://github.com/opencv/opencv), [OpenCL](https://gist.github.com/Brainiarc7/dc80b023af5b4e0d02b33923de7ba1ed)
 - Compiler: [G++](recommend g++9 or higher), Clang
-- [boost filesystem (optional, for g++8 or older)](https://www.boost.org/)
+- [boost filesystem](https://www.boost.org/) (optional, for g++8 or older)
 - Qttools5 (qttools5-dev and qttools5-dev-tools) (_Can be ignored for cli build_)
 
 ## Building
