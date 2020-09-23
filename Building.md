@@ -20,24 +20,38 @@ Get your binary file in `bin` folder.
 
 # Building on Linux
 ## Prerequisites
-- [CMake](https://cmake.org/download/#latest) 3.14 or higher is required
+- [CMake](https://cmake.org/download/#latest) 3.0 or higher is required
 - [OpenCV](https://github.com/opencv/opencv), [OpenCL](https://gist.github.com/Brainiarc7/dc80b023af5b4e0d02b33923de7ba1ed)
-- Compiler: [G++](recommend g++9 or higher), Clang
-- [boost filesystem](https://www.boost.org/) (optional, for g++8 or older)
-- Qttools5 (qttools5-dev and qttools5-dev-tools) (_Can be ignored for cli build_)
+- Compiler: [G++](recommend g++8 or higher), Clang
+- [boost filesystem](https://www.boost.org/) (optional)
+- Qttools5 (qttools5-dev and qttools5-dev-tools) (*Can be ignored for cli build*)
 
 ## Building
 ### Step 1:
 Use CMake to generate the project
 
-`cmake .` or `cmake . -DBuild_GUI=OFF`(for cli build only)
+`cmake ..`
 
-All libs will be auto found by CMake except VapourSynth. You may need to compile VapourSynth lib firstly because VapourSynth only provide the pre-build version for Windows.
 ### Step 2:
 Just `make` it.
+
 ### Step 3:
 Get your binary files in `bin` folder.
 
+## Take building CLI in Ubuntu as an example
+
+```shell
+#install dependency
+sudo apt install libopencv-dev ocl-icd-opencl-dev cmake
+#clone repo
+git clone git@github.com:TianZerL/Anime4KCPP.git
+#cmake it
+cd Anime4KCPP && mkdir build && cd build && cmake ..
+#make it
+make
+#check it
+cd bin && ./Anime4KCPP_CLI -V
+```
 # Building on macOS (from [NightMachinary](https://github.com/NightMachinary))
 We need to install all the aforementioned dependencies via brew (excpet OpenCL which is provided by Apple):
 
