@@ -39,12 +39,12 @@ Just `make` it.
 Get your binary files in `bin` folder.
 
 ## Take building CLI in Ubuntu as an example
-
+*Tested on Ubuntu8 with g++8.4.0*
 ```shell
 #install dependency
 sudo apt install libopencv-dev ocl-icd-opencl-dev cmake
 #clone repo
-git clone git@github.com:TianZerL/Anime4KCPP.git
+git clone https://github.com/TianZerL/Anime4KCPP.git
 #cmake it
 cd Anime4KCPP && mkdir build && cd build && cmake ..
 #make it
