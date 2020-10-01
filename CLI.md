@@ -165,6 +165,7 @@ For detail, see [ACNet](https://github.com/TianZerL/Anime4KCPP/wiki/ACNet)
       -D, --disableProgress     disable progress display
       -W, --webVideo            process the video from URL
       -A, --alpha               preserve the Alpha channel for transparent image
+      -B, --benchmark           do benchmarking
       -?, --help                print this message
 
 # GPU acceleration
