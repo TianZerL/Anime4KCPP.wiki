@@ -19,7 +19,7 @@ This function will list the available platform IDs and device IDs, you can use t
 
     core.anime4kcpp.Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, HDN, HDNLevel, platformID, deviceID)
 
-This is the main function of Anime4KCPP, please notice that ***Anime4KCPP supports RGB24 and YUV 8bit(YUV444, YUV422, YUV420 for ACNet, YUV444 for Anime4K09) input***.
+This is the main function of Anime4KCPP.
 ## parameters: description (type [=default])
 - passes: Passes for processing (int [=2])
 - pushColorCount: Limit the number of color pushes, make sure the edge won't be too thin (int [=2])
@@ -32,7 +32,34 @@ This is the main function of Anime4KCPP, please notice that ***Anime4KCPP suppor
 - HDNLevel: Set HDN level, higher for better denoising but may cause blur and lack of detail, range 1 to 3 (int [=1])
 - platformID, deviceID: For specifying the GPU (int [=0])
 - safeMode: usually faster, no extra pixels, but may use more memory, it must be enabled for YUV 8bit support, otherwise only RGB24 and YUV444 is supported (int [=1])  
-
+## Supported color format
+Supported color format:
+- "ACNet=0,safeMode=1", "ACNet=0,safeMode=0" and "ACNet=1,safeMode=0" :
+  - Gray8
+  - Gray16
+  - GrayS
+  - RGB24
+  - RGB48
+  - RGBS
+  - YUV444P8
+  - YUV444P16
+  - YUV444PS
+- "ACNet=1,safeMode=1":
+  - Gray8
+  - Gray16
+  - GrayS
+  - RGB24
+  - RGB48
+  - RGBS
+  - YUV444P8
+  - YUV444P16
+  - YUV444PS
+  - YUV422P8
+  - YUV422P16
+  - YUV422PS
+  - YUV420P8
+  - YUV420P16
+  - YUV420PS
 
 # Weird border
 ***Extra pixels only appear when safe mode is turned off***
