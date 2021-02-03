@@ -14,9 +14,10 @@ Download the Anime4KCPP_AviSynthPlus_plugin package or build it from source, cop
 
 This function will list the available platform IDs and device IDs by throwing an error, you can use them to specify the GPU for processing.
 
-    Anime4KCPP(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, HDN, HDNLevel, platformID, deviceID)
+    Anime4KCPP(passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, GPGPUModel, HDN, HDNLevel, OpenCLQueueNum, OpenCLParallelIO, platformID, deviceID)  
+    Anime4KCPP2(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, GPGPUModel, HDN, HDNLevel, OpenCLQueueNum, OpenCLParallelIO, platformID, deviceID)
 
-This is the main function of Anime4KCPP, please notice that ***Anime4KCPP supports RGB24 and YUV 8bit(YUV444, YUV422, YUV420 for ACNet, YUV444 for Anime4K09) input***.
+The main function of Anime4KCPP, please notice that ***Anime4KCPP supports RGB24 and YUV(8bit and 16bit integer, 32bit float)(YUV444, YUV422, YUV420 for ACNet, YUV444 for Anime4K09) input***.
 ## parameters: description (type [=default])
 - passes: Passes for processing (int [=2])
 - pushColorCount: Limit the number of color pushes, make sure the edge won't be too thin (int [=2])
@@ -25,6 +26,9 @@ This is the main function of Anime4KCPP, please notice that ***Anime4KCPP suppor
 - zoomFactor: upscaling ratio for resizing (double [=1])
 - ACNet: Enable ACNet (bool [=false])
 - GPUMode: Enable GPU acceleration (bool [=false])
+- GPGPUModel: OpenCL or CUDA (string [="opencl"])
 - HDN: Enable HDN mode for ACNet (bool [=false])
-- HDNLevel: Set HDN level, higher for better denoising but may cause blur and lack of detail, range 1 to 3 (int [=1])
+- HDNLevel: Set HDN level, higher for better denoising but may cause blur, range 1 to 3 (int [=1])
+- OpenCLQueueNum: Number of OpenCL queue, may affect performance, especially for NVIDIA graphics card (int [=4])
+- OpenCLParallelIO: Use a separate OpenCL queue to handle IO, may affect performance, especially for AMD graphics card (int [=false])
 - platformID, deviceID: For specifying the GPU (int [=0])
