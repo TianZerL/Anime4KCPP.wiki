@@ -34,3 +34,28 @@ Anime4KCPP2 must point out the input clip for "src" parameter, see [#51](https:/
 - OpenCLQueueNum: Number of OpenCL queue, may affect performance, especially for NVIDIA graphics card (int [=4])
 - OpenCLParallelIO: Use a separate OpenCL queue to handle IO, may affect performance, especially for AMD graphics card (int [=false])
 - platformID, deviceID: For specifying the GPU (int [=0])
+
+## Supported color format
+Supported color format:
+- "ACNet=0" :
+  - Gray8
+  - Gray16
+  - GrayS
+  - RGB24
+  - YUV444P8
+  - YUV444P16
+  - YUV444PS
+- "ACNet=1":
+  - Gray8
+  - Gray16
+  - GrayS
+  - RGB24
+  - YUV444P8
+  - YUV444P16
+  - YUV444PS
+  - YUV422P8
+  - YUV422P16
+  - YUV422PS
+  - YUV420P8
+  - YUV420P16
+  - YUV420PS
