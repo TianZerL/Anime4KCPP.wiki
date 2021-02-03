@@ -15,9 +15,11 @@ Download the Anime4KCPP_AviSynthPlus_plugin package or build it from source, cop
 This function will list the available platform IDs and device IDs by throwing an error, you can use them to specify the GPU for processing.
 
     Anime4KCPP(passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, GPGPUModel, HDN, HDNLevel, OpenCLQueueNum, OpenCLParallelIO, platformID, deviceID)  
+
     Anime4KCPP2(src, passes, pushColorCount, strengthColor, strengthGradient, zoomFactor, ACNet, GPUMode, GPGPUModel, HDN, HDNLevel, OpenCLQueueNum, OpenCLParallelIO, platformID, deviceID)
 
-The main function of Anime4KCPP, please notice that ***Anime4KCPP supports RGB24 and YUV(8bit and 16bit integer, 32bit float)(YUV444, YUV422, YUV420 for ACNet, YUV444 for Anime4K09) input***.
+The main function of Anime4KCPP, please notice that ***Anime4KCPP and Anime4KCPP2 supports RGB24 and YUV(8bit and 16bit integer, 32bit float)(YUV444, YUV422, YUV420 for ACNet, YUV444 for Anime4K09) input***.  
+Anime4KCPP2 must point out the input clip for "src" parameter, see [#51](https://github.com/TianZerL/Anime4KCPP/issues/51)
 ## parameters: description (type [=default])
 - passes: Passes for processing (int [=2])
 - pushColorCount: Limit the number of color pushes, make sure the edge won't be too thin (int [=2])
