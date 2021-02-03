@@ -15,6 +15,8 @@ Any player which is support to mount external DirectShow filters, such as MPC-HC
 - IYUV(I420)
 - RGB24
 - RGB32
+- P010
+- P016
 
 # Other Information
-Beacuse DirectShow framework is old and has few documents, any bug reports may not be resolved in time, before report it, try to change the input color format, YV12 is recommended for best performance and compatibility.
+Beacuse DirectShow framework is old and has few documents, any bug reports may not be resolved in time, before report it, try to change the input color format. NV12, P010 and P016 is recommended for best performance and compatibility.
