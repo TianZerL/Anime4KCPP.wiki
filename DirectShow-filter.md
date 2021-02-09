@@ -1,11 +1,10 @@
 # Hardware Requirements
 - Windows x64 (For 32bit, you need build it by yourself).
-- A GPU which is support OpenCL1.2 or higher. recommend:
-    - 4 cores CPU or higher
-    - Intel HD4600 or higher for 480P to 960P playback
-    - Nvidia GTX1050 or higher for 720P to 2K playback
-    - A video card with GDDR6 video memory (eg. Nvidia GTX1660Super) is recommended for 1080P to 4K playback (There are certain requirements for the bandwidth of video memory)
-
+- 4 threads CPU or higher
+- 480P -> 960P : Intel HD4600 or higher
+- 720P -> 2K : AMD Radeon Vega 8, Nvidia GTX1050 or higher
+- 1080P -> 4K : AMD Radeon RX470, Nvidia GTX1060 or higher
+- Best experience ： AMD Radeon RX480 (4K60FPS can be obtained by using AMD AFM and Anime4KCPP DSFilter at the same time)
 # Supported Player
 Any player which is support to mount external DirectShow filters, such as MPC-HC, MPC-BE and potplayer.
 
