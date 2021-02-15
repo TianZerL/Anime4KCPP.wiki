@@ -1,9 +1,9 @@
 # Hardware Requirements
 - Windows x64 (For 32bit, you need build it by yourself).
 - 4 threads CPU or higher
-- 480P -> 960P : Intel HD4600 or higher
-- 720P -> 2K : AMD Radeon Vega 8, Nvidia GTX1050 or higher
-- 1080P -> 4K : AMD Radeon RX470, Nvidia GTX1060 or higher
+- 480P -> 960P : Intel HD4600 or higher (benchmark scores of 50 or higher)
+- 720P -> 2K : AMD Radeon Vega 8, Nvidia GTX1050 or higher (benchmark scores of 100 or higher)
+- 1080P -> 4K : AMD Radeon RX470, Nvidia GTX1060 or higher (benchmark scores of 200 or higher)
 - Best experience ： AMD Radeon RX480 (4K60FPS can be obtained by using AMD AFM and Anime4KCPP DSFilter at the same time)
 # Supported Player
 Any player which is support to mount external DirectShow filters, such as MPC-HC, MPC-BE and potplayer.
