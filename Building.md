@@ -5,8 +5,10 @@
 - [Qt5](https://www.qt.io) (for GUI)
 - [boost filesystem](https://www.boost.org/) (optional, for compiler that doesn't support filesystem yet)
 - [TBB](https://github.com/oneapi-src/oneTBB) (optional)
-- [VapourSynth SDK](https://github.com/vapoursynth/vapoursynth) (for VapourSynth plugin) (64 bit needed)
-- [AviSynthPlus SDK](https://github.com/AviSynth/AviSynthPlus) (for AviSynthPlus plugin) (64 bit needed)
+- [CUDA](https://developer.nvidia.com/cuda-toolkit) (optional)
+- [DirectShow SDK](https://github.com/microsoft/Windows-classic-samples/tree/master/Samples/Win7Samples/multimedia/directshow/baseclasses) (for DSFilter)
+- [VapourSynth SDK](https://github.com/vapoursynth/vapoursynth) (for VapourSynth plugin)
+- [AviSynthPlus SDK](https://github.com/AviSynth/AviSynthPlus) (for AviSynthPlus plugin)
 
 # Building on Windows
 Compiler: MSVC (recommend VS2019), Clang (Mingw64 are not fully support C++17 `filesystem` yet)
