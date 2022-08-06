@@ -1,9 +1,9 @@
 # Dependent Libs
 - [cmdline](https://github.com/tanakh/cmdline) (For building CLI, use a [modified version](https://github.com/TianZerL/cmdline), will download automatically by CMake)
-- [OpenCV](https://github.com/opencv/opencv) (C++ lib, OpenCV3 or higher)
+- [OpenCV](https://github.com/opencv/opencv) (C++ lib, OpenCV3 or newer)
 - OpenCL (recommend to use [the sdk provided by Intel](https://software.intel.com/content/www/us/en/develop/tools/opencl-sdk.html) , see [#13](https://github.com/TianZerL/Anime4KCPP/issues/13))
 - [Qt5](https://www.qt.io) (for GUI)
-- [boost filesystem](https://www.boost.org/) (optional, for compiler that doesn't support filesystem yet)
+- [boost filesystem](https://www.boost.org/) (optional, 1.6 or newer, for compiler that doesn't support filesystem yet)
 - [TBB](https://github.com/oneapi-src/oneTBB) (optional)
 - [CUDA](https://developer.nvidia.com/cuda-toolkit) (optional)
 - [DirectShow SDK](https://github.com/microsoft/Windows-classic-samples/tree/master/Samples/Win7Samples/multimedia/directshow/baseclasses) (for DSFilter)
