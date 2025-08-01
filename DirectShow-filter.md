@@ -1,21 +1,22 @@
-# Hardware Requirements
-- Windows x64 (For 32bit, you need build it by yourself).
-- 4 threads CPU or higher
-- 480P -> 960P : Intel HD4600 or higher (benchmark scores of 50 or higher)
-- 720P -> 2K : AMD Radeon Vega 8, Nvidia GTX1050 or higher (benchmark scores of 100 or higher)
-- 1080P -> 4K : AMD Radeon RX470, Nvidia GTX1060 or higher (benchmark scores of 200 or higher)
-- Best experience ： AMD Radeon RX480 (4K60FPS can be obtained by using AMD AFM and Anime4KCPP DSFilter at the same time)
-# Supported Player
-Any player which is support to mount external DirectShow filters, such as MPC-HC, MPC-BE and potplayer.
+# Install
+Take MPC-BE as example:
+1. Click `View -> Options` in main menu item.
+2. Open `External Filters` section.
+3. Click `Add Filter...` then `Broswe...` to find `ac_filter_ds.dll`.
+4. Check `Perfer` option to active filter.
+5. By default, the DSFilter uses CPU processing for best compatibility. Double-click the filter to open its settings interface and modify it to `OpenCL` or `CUDA` to enable GPU acceleration.
 
-# Input Color Format
+<img width="742" height="611" alt="image" src="https://github.com/user-attachments/assets/a6d83691-09c8-4d1d-9ae8-9bf2fee6bef8" />
+<img width="591" height="587" alt="image" src="https://github.com/user-attachments/assets/69a73516-303d-4c82-9e44-24adbd975505" />
+
+# Uninstall
+1. Click `Remove` to remove from player.
+2. Delete dll file from disk.
+3. open `regedit.exe` and go to `HKEY_CURRENT_USER\Software`, delete `Anime4KCPP` section if you do not want to keep the configuration.
+
+# Support Color Format
 - YV12
 - NV12
 - IYUV(I420)
-- RGB24
-- RGB32
 - P010
 - P016
-
-# Other Information
-Beacuse DirectShow framework is old and has few documents, any bug reports may not be resolved in time, before report it, try to change the input color format. NV12, P010 and P016 is recommended for best performance and compatibility.
