@@ -1,106 +1,157 @@
-# Dependent Libs
-- [cmdline](https://github.com/tanakh/cmdline) (For building CLI, use a [modified version](https://github.com/TianZerL/cmdline), will download automatically by CMake)
-- [OpenCV](https://github.com/opencv/opencv) (C++ lib, OpenCV3 or newer)
-- OpenCL (recommend to use [the sdk provided by Intel](https://software.intel.com/content/www/us/en/develop/tools/opencl-sdk.html) , see [#13](https://github.com/TianZerL/Anime4KCPP/issues/13))
-- [Qt5](https://www.qt.io) (for GUI)
-- [boost filesystem](https://www.boost.org/) (optional, 1.6 or newer, for compiler that doesn't support filesystem yet)
-- [TBB](https://github.com/oneapi-src/oneTBB) (optional)
-- [CUDA](https://developer.nvidia.com/cuda-toolkit) (optional)
-- [DirectShow SDK](https://github.com/microsoft/Windows-classic-samples/tree/master/Samples/Win7Samples/multimedia/directshow/baseclasses) (for DSFilter)
-- [VapourSynth SDK](https://github.com/vapoursynth/vapoursynth) (for VapourSynth plugin)
-- [AviSynthPlus SDK](https://github.com/AviSynth/AviSynthPlus) (for AviSynthPlus plugin)
+## Dependency
+Build tools:
+- CMake
+- A C++17 compatible compiler
 
-# Building on Windows
-Compiler: MSVC (recommend VS2019), Clang (Mingw64 are not fully support C++17 `filesystem` yet)
-## Step 1:
-Use CMake to generate the project, all libs will be auto found by CMake except VapourSynth, you need to specify it manually.
-## Step 2:
-- For MSVC, remember to change generating method form `debug` to `release`, and compile it.
-- For clang, just `make` it.
-## Step 3:
-Get your binary file in `bin` folder.
+Dependency handling:
+- If you have internet access, CMake will automatically download and configure most required dependencies.
+- You can also manually download dependencies.
 
-# Building on Linux
-## Prerequisites
-- [CMake](https://cmake.org/download/#latest) 3.0 or higher is required
-- [OpenCV](https://github.com/opencv/opencv), [OpenCL](https://gist.github.com/Brainiarc7/dc80b023af5b4e0d02b33923de7ba1ed)
-- Compiler: [G++](recommend g++8 or higher), Clang
-- [boost filesystem](https://www.boost.org/) (optional)
-- Qttools5 (qttools5-dev and qttools5-dev-tools) (*Can be ignored for cli build*)
+Manual configuration (optional):
+- Most dependencies are located via `find_package`. Others may use `pkg-config` or require explicit path specification via CMake variables.
+- For certain dependencies, dedicated CMake variables (e.g., `AC_PATH_XXX`) are provided.
+- Setting these variables will:
+    1. Direct CMake to search in your specified paths first
+    2. Override default search locations
 
-## Building
-### Step 1:
-Use CMake to generate the project
+***List of dependencies***
 
-`cmake ..`
+| Dependency                                                                                                                           | CMake option                | Module              | Acquisition | Manual Configuration                 |
+| ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- | ------------------- | ----------- | ------------------------------------ |
+| [CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit)                                                                            | AC_CORE_WITH_CUDA           | core(CUDA)          | Manual      | find_package                         |
+| [libavcodec](https://ffmpeg.org)                                                                                                     | AC_BUILD_VIDEO              | video               | Manual      | pkg-config / AC_PATH_FFMPEG          |
+| [libavformat](https://ffmpeg.org)                                                                                                    | AC_BUILD_VIDEO              | video               | Manual      | pkg-config / AC_PATH_FFMPEG          |
+| [libavutil](https://ffmpeg.org)                                                                                                      | AC_BUILD_VIDEO              | video               | Manual      | pkg-config / AC_PATH_FFMPEG          |
+| [libswscale](https://ffmpeg.org)                                                                                                     | AC_BUILD_VIDEO              | video               | Manual      | pkg-config / AC_PATH_FFMPEG          |
+| [Qt](https://www.qt.io)                                                                                                              | AC_BUILD_GUI                | gui                 | Manual      | find_package                         |
+| [Avisynth SDK](https://github.com/AviSynth/AviSynthPlus/tree/master/avs_core/include)                                                | AC_BUILD_FILTER_AVISYNTH    | filter(avisynth)    | Automatic   | AC_PATH_AVISYNTH_SDK                 |
+| [CLI11](https://github.com/CLIUtils/CLI11)                                                                                           | AC_BUILD_CLI                | cli                 | Automatic   | find_package                         |
+| [DirectShow BaseClasses](https://github.com/microsoft/Windows-classic-samples/Samples/Win7Samples/multimedia/directshow/baseclasses) | AC_BUILD_FILTER_DIRECTSHOW  | filter(directshow)  | Automatic   | AC_PATH_DIRECTSHOW_BASECLASSES       |
+| [Eigen3](https://gitlab.com/libeigen/eigen)                                                                                          | AC_CORE_WITH_EIGEN3         | core(eigen3)        | Automatic   | find_package                         |
+| [OpenCL SDK](https://github.com/KhronosGroup/OpenCL-SDK)                                                                             | AC_CORE_WITH_OPENCL         | core(opencl)        | Automatic   | find_package                         |
+| [pybind11](https://github.com/pybind/pybind11)                                                                                       | AC_BUILD_BINDING_PYTHON     | binding(python)     | Automatic   | find_package                         |
+| [ruapu](https://github.com/nihui/ruapu)                                                                                              | N/A                         | core                | Automatic   | AC_PATH_RUAPU                        |
+| [stb](https://github.com/nothings/stb)                                                                                               | N/A                         | core                | Automatic   | AC_PATH_STB                          |
+| [VapourSynth SDK](https://github.com/vapoursynth/vapoursynth/tree/master/include)                                                    | AC_BUILD_FILTER_VAPOURSYNTH | filter(vapoursynth) | Automatic   | pkg-config / AC_PATH_VAPOURSYNTH_SDK |
 
-### Step 2:
-Just `make` it.
+- The minimum tested version of the CUDA Toolkit is 11.
+- The minimum version of FFmpeg libraries is FFmpeg 4.
+- Both Qt5 and Qt6 should be OK.
+- VapourSynth SDK 4 is required.
+- For non MSVC compilers, [a modified version of the DirectShow BaseClasses](https://github.com/TianZerL/DirectShow-BaseClasses-MultiCompiler) will be used.
 
-### Step 3:
-Get your binary files in `bin` folder.
+## Platform
+### Windows
+Tested with MinGW-w64, Clang and MSVC.
 
-## Take building CLI in Ubuntu as an example
-***Tested on Ubuntu 18.04 with g++ 8.4.0***
+**DirectShow filter is only available on Windows, tested compilers include MinGW-w64, ClangCL and MSVC.**
 
-```shell
-#install dependency
-sudo apt install libopencv-dev ocl-icd-opencl-dev cmake
-#clone repo
-git clone https://github.com/TianZerL/Anime4KCPP.git
-#cmake it
-cd Anime4KCPP && mkdir build && cd build && cmake ..
-#make it
-make
-#check it
-cd bin && ./Anime4KCPP_CLI -V
-```
-# Building on macOS (from [NightMachinary](https://github.com/NightMachinary))
-We need to install all the aforementioned dependencies via brew (excpet OpenCL which is provided by Apple):
-
-```shell
-brew install opencv qt ffmpeg openh264 cmake
+*Build with MinGW-w64:*
+```powershell
+mkdir build; cd build
+cmake -G "MinGW Makefiles" .. -DAC_CORE_WITH_OPENCL=ON -DAC_ENABLE_STATIC_CRT=ON
+cmake --build . --config Release -j8
+cd bin
+./ac_cli -v
 ```
 
-For brew's qt to work you need to set these (see latest instructions by `brew info qt`):
-
-```shell
-# If you need to have qt first in your PATH run:
-  echo 'export PATH="/usr/local/opt/qt/bin:$PATH"' >> ~/.zshrc
-
-# For compilers to find qt you may need to set:
-  export LDFLAGS="-L/usr/local/opt/qt/lib"
-  export CPPFLAGS="-I/usr/local/opt/qt/include"
-
-# For pkg-config to find qt you may need to set:
-  export PKG_CONFIG_PATH="/usr/local/opt/qt/lib/pkgconfig"
+*Build with MSVC:*
+```powershell
+mkdir build; cd build
+cmake -G "Visual Studio 17 2022" .. -DAC_CORE_WITH_OPENCL=ON
+cmake --build . --config Release -j8
+cd bin/Release/
+./ac_cli -v
 ```
 
-Now we need to fix macOS libomp problem (copied from [here](https://stackoverflow.com/a/54715120/1410221)):
+To setup FFmpeg libraries for building video module on Windows, it is recommended to add an `AC_PATH_FFMPEG` variable to CMake, but you can also use `pkg-config` for Windows. `AC_PATH_FFMPEG` should be a path to the FFmpeg's root folder witch contains `lib` and `include`.
 
-* Install LLVM with openmp and libomp with brew
+To add `AC_PATH_FFMPEG` to CMake, click `Add Entry` button in `cmake-gui` or use `-DAC_PATH_FFMPEG="path/to/ffmpeg/root"` in terminal.
 
-    ```shell
-     brew update
-     brew install llvm libomp
-    ```
+You can download FFmpeg with sdk from [BtBN](https://github.com/BtbN/FFmpeg-Builds/releases) (`ffmpeg-master-latest-win64-gpl-shared.zip` or `ffmpeg-master-latest-win64-lgpl-shared.zip`) or [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) (`ffmpeg-release-full-shared.7z`) for Windows.
 
-* Run CMake with the new compilers
+### Linux
+Tested with gcc and Clang.
 
-    ```shell
-     # in repo's root
-     cmake -DCMAKE_C_COMPILER="/usr/local/opt/llvm/bin/clang" -DCMAKE_CXX_COMPILER="/usr/local/opt/llvm/bin/clang++" .
-    ```
+```shell
+# Toolchain
+sudo apt install cmake build-essential
+# For video module:
+sudo apt install pkg-config libavcodec-dev libavformat-dev libavutil-dev libswscale-dev
+# For GUI:
+sudo apt install qt6-base-dev qt6-tools-dev
+# For python binding:
+sudo apt install python3-dev
+```
 
-Now we just run `make`. The binaries should have been installed to `./bin/`.
+```shell
+mkdir build && cd build
+cmake .. -DAC_CORE_WITH_OPENCL=ON #-DAC_BUILD_VIDEO=ON -DAC_BUILD_GUI=ON
+cmake --build . --config Release -j8
+cd bin
+./ac_cli -v
+```
 
-Note that Apple has deprecated OpenCL (to force its own proprietary Metal API), and may remove support for it in later versions.
+### Termux
+To build with OpenCL support, you need install `ocl-icd` package, OpenCL SDK from Khronos seems not to be worked with termux.
 
-# Build Android Version
-- Create a new project in your Android studio
-- Copy all of the files of Android to your project
-- Copy Anime4KCore folder to app/src/main/cpp/
-- Set your libs (OpenCV OpenCL for Android) path in app/src/main/cpp/CMakeLists.txt
-- Build  
+```shell
+pkg install cmake clang ocl-icd opencl-clhpp opencl-headers
+mkdir build && cd build
+cmake .. -DAC_CORE_WITH_OPENCL=ON
+cmake --build . --config Release -j8
+cd bin
+LD_LIBRARY_PATH=/vendor/lib64:$PREFIX/lib ./ac_cli -l
+```
 
-***NOTICE: You must build the OpenCV with FFmpeg for Android by yourself, otherwise the video processing will be faulted.***
+### WASM
+Tested with Emscripten.
+
+### Mac OS
+Tested with Apple Clang via github actions, `MACOSX_DEPLOYMENT_TARGET` >= 10.12 is required.
+
+## CMake options
+
+| Option                               | Description                                        | Default     |
+| ------------------------------------ | -------------------------------------------------- | ----------- |
+| AC_SHARED_LIB                        | build as a shared library                          | OFF         |
+| AC_CORE_WITH_EIGEN3                  | build core with eigen3                             | OFF         |
+| AC_CORE_WITH_SSE                     | build core with x86 sse                            | Auto detect |
+| AC_CORE_WITH_AVX                     | build core with x86 avx                            | Auto detect |
+| AC_CORE_WITH_FMA                     | build core with x86 fma and avx                    | Auto detect |
+| AC_CORE_WITH_NEON                    | build core with arm neon                           | Auto detect |
+| AC_CORE_WITH_WASM_SIMD128            | build core with wasm simd128                       | Auto detect |
+| AC_CORE_WITH_OPENCL                  | build core with opencl                             | OFF         |
+| AC_CORE_WITH_CUDA                    | build core with cuda                               | OFF         |
+| AC_CORE_ENABLE_FAST_MATH             | enable fast math for core                          | OFF         |
+| AC_CORE_DISABLE_IMAGE_IO             | disable image file read and write for core         | OFF         |
+| AC_BUILD_CLI                         | build cli                                          | ON          |
+| AC_BUILD_GUI                         | build gui                                          | OFF         |
+| AC_BUILD_VIDEO                       | build video module                                 | OFF         |
+| AC_BUILD_FILTER_AVISYNTH             | build avisynth filter                              | OFF         |
+| AC_BUILD_FILTER_VAPOURSYNTH          | build vapoursynth filter                           | OFF         |
+| AC_BUILD_FILTER_DIRECTSHOW           | build directshow filter (Windows only)             | OFF         |
+| AC_BUILD_FILTER_AVISYNTH_VAPOURSYNTH | build an avisynth and vapoursynth universal filter | OFF         |
+| AC_BUILD_BINDING_C                   | build c binding for core                           | OFF         |
+| AC_BUILD_BINDING_PYTHON              | build python binding for core                      | OFF         |
+| AC_TOOLS_BENCHMARK                   | build benchmark                                    | OFF         |
+| AC_TEST_UTIL                         | build util module test                             | OFF         |
+| AC_TEST_VIDEO                        | build video module test                            | OFF         |
+| AC_TEST_WASM                         | build wasm test (Emscripten only)                  | OFF         |
+| AC_ENABLE_LTO                        | enable LTO                                         | OFF         |
+| AC_ENABLE_STATIC_CRT                 | enable static link crt                             | OFF         |
+| AC_DISABLE_RTTI                      | disable rtti                                       | OFF         |
+| AC_DISABLE_EXCEPTION                 | disable exception                                  | OFF         |
+| AC_DISABLE_PIC                       | disable pic or pie                                 | OFF         |
+
+There are some convenient presets:
+
+`AC_PRESET_RELEASE`
+- AC_CORE_WITH_OPENCL
+- AC_CORE_WITH_CUDA
+- AC_CORE_ENABLE_FAST_MATH
+- AC_BUILD_CLI
+- AC_BUILD_GUI
+- AC_BUILD_VIDEO
+- AC_BUILD_FILTER_AVISYNTH_VAPOURSYNTH
+- AC_BUILD_FILTER_DIRECTSHOW (Windows only)
