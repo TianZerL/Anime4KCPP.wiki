@@ -15,8 +15,14 @@ Take MPC-BE as example:
 3. open `regedit.exe` and go to `HKEY_CURRENT_USER\Software`, delete `Anime4KCPP` section if you do not want to keep the configuration.
 
 # Support Color Format
+- I420
+- IYUV
 - YV12
 - NV12
-- IYUV(I420)
 - P010
 - P016
+- YV16
+- P210
+- P216
+- YV24
+- NV24
