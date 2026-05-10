@@ -12,43 +12,75 @@
 
 `--vd, --decoder`, `--vf, --format` and `--ve, --encoder` will pass to `FFmpeg` directly, please refer to the `FFmpeg` document for available values.
 
+- List device info:
+```shell
+./ac_cli -l
+```
+
+- List models:
+```shell
+./ac_cli --lm
+```
+
+- List processors:
+```shell
+./ac_cli --lp
+```
+
 ## Arguments
 ```shell
 ac_cli [OPTIONS] [input...] [SUBCOMMANDS]
 
 
 POSITIONALS:
-  input TEXT ...              input files.
+  input TEXT ...              Input files.
 
 OPTIONS:
   -h,     --help              Print this help message and exit
-  -i,     --input TEXT ...    input files.
-  -o,     --output TEXT ...   output files.
-  -m,     --model TEXT [acnet-gan]
-                              model name, use '--lm' to list
-  -p,     --processor TEXT [cpu]
-                              processor for upscaling, use `--lp` to list.
-  -d,     --device INT [0]    device index for processor, use `--ld` to list.
-  -f,     --factor FLOAT [2]  factor for upscaling.
-          --lm, --models      list models.
-          --lp, --processors  list processor info.
-  -l,     --ld, --devices     list device info.
-  -v,     --lv, --version     show version info.
+  -i,     --input TEXT ...    Input files.
+  -o,     --output TEXT ...   Output files.
+  -m,     --model TEXT [acnet-legacy-gan]
+                              Model name, use '--lm' to list
+  -p,     --processor TEXT [auto]
+                              Processor for upscaling, use `--lp` to list.
+  -d,     --device INT [0]    Device index for processor, use `--ld` to list.
+  -f,     --factor FLOAT [2]  Factor for upscaling.
+  -t,     --threads UINT [0]  Threads for video or multi-input image processing.
+          --lm, --models      List models.
+          --lp, --processors  List processor info.
+  -l,     --ld, --devices     List device info.
+  -v,     --lv, --version     Show version info.
 
 SUBCOMMANDS:
-  video                       video processing
+  video                       Video processing
 ```
 
 ```shell
-ac_cli video [OPTIONS]
+ac_cli video [OPTIONS] [input...]
 
+
+POSITIONALS:
+  input TEXT ...              Input files.
 
 OPTIONS:
   -h,     --help              Print this help message and exit
           --vd, --decoder TEXT
-                              decoder to use
-          --vf, --format TEXT decode format
+                              Decoder to use
+          --vf, --format TEXT Decode format
           --ve, --encoder TEXT
-                              encoder to use
-          --vb, --bitrate INT bitrate for encoding, kbit/s
+                              Encoder to use
+          --vb, --bitrate INT Bitrate for encoding, kbit/s
+  -i,     --input TEXT ...    Input files.
+  -o,     --output TEXT ...   Output files.
+  -m,     --model TEXT [acnet-legacy-gan]
+                              Model name, use '--lm' to list
+  -p,     --processor TEXT [auto]
+                              Processor for upscaling, use `--lp` to list.
+  -d,     --device INT [0]    Device index for processor, use `--ld` to list.
+  -f,     --factor FLOAT [2]  Factor for upscaling.
+  -t,     --threads UINT [0]  Threads for video or multi-input image processing.
+          --lm, --models      List models.
+          --lp, --processors  List processor info.
+  -l,     --ld, --devices     List device info.
+  -v,     --lv, --version     Show version info.
 ```
